@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.DS_Store
+.env
+build/
+*.egg-info/
+
+# Scan results stay local (they contain full job postings and recruiter contact details)
+data/*
+!data/canada_target_companies.csv
+!data/sample_output.csv

@@ -1,0 +1,49 @@
+company_name,company_domain,company_size,industry,ats_type,ats_url,locations,priority,verified
+Royal Bank of Canada,rbc.com,1000+,Banking,workday,https://rbc.wd3.myworkdayjobs.com/RBCGLOBAL1,Canada; Toronto; Montreal; Vancouver,100,true
+TD Bank,td.com,1000+,Banking,workday,https://td.wd3.myworkdayjobs.com/TD_Bank_Careers,Canada; Toronto; Ottawa; Vancouver,100,true
+Scotiabank,scotiabank.com,1000+,Banking,workday,https://scotiabank.wd3.myworkdayjobs.com/ScotiabankCareers,Canada; Toronto; Montreal; Vancouver,100,true
+BMO Financial Group,bmo.com,1000+,Banking,workday,https://bmo.wd3.myworkdayjobs.com/External,Canada; Toronto; Montreal; Vancouver,100,true
+CIBC,cibc.com,1000+,Banking,workday,https://cibc.wd3.myworkdayjobs.com/search,Canada; Toronto; Vancouver,100,true
+National Bank of Canada,nbc.ca,1000+,Banking,workday,,Canada; Montreal; Toronto,95,true
+Manulife,manulife.com,1000+,Insurance,workday,https://manulife.wd3.myworkdayjobs.com/MFCJH_Jobs,Canada; Toronto; Waterloo; Montreal,95,true
+Sun Life,sunlife.com,1000+,Insurance,workday,https://sunlife.wd3.myworkdayjobs.com/Experienced-Jobs,Canada; Toronto; Waterloo; Montreal,95,true
+Intact Financial,intactfc.com,1000+,Insurance,workday,,Canada; Toronto; Montreal; Vancouver,95,true
+Deloitte Canada,deloitte.ca,1000+,Consulting,workday,,Canada; Toronto; Vancouver; Montreal; Ottawa,100,true
+PwC Canada,pwc.com,1000+,Consulting,workday,,Canada; Toronto; Vancouver; Montreal,95,true
+EY Canada,ey.com,1000+,Consulting,successfactors,,Canada; Toronto; Vancouver; Montreal,95,true
+KPMG Canada,kpmg.com,1000+,Consulting,workday,,Canada; Toronto; Vancouver; Montreal,95,true
+Accenture Canada,accenture.com,1000+,Consulting,workday,,Canada; Toronto; Vancouver; Montreal,95,true
+Shopify,shopify.com,1000+,Technology,greenhouse,https://boards.greenhouse.io/shopify,Canada; Ottawa; Toronto; Remote,100,true
+Microsoft Canada,microsoft.com,1000+,Technology,microsoft,,Canada; Toronto; Vancouver; Montreal,100,true
+Amazon Canada,amazon.jobs,1000+,Technology/Retail,amazon,,Canada; Toronto; Vancouver; Ottawa,100,true
+Google Canada,google.com,1000+,Technology,google,,Canada; Toronto; Waterloo; Montreal,100,true
+Apple Canada,apple.com,1000+,Technology/Retail,apple,,Canada; Toronto; Vancouver; Montreal,95,true
+Meta Canada,meta.com,1000+,Technology,meta,,Canada; Toronto; Montreal; Vancouver,95,true
+Salesforce Canada,salesforce.com,1000+,SaaS,salesforce,,Canada; Toronto; Vancouver,95,true
+OpenText,opentext.com,1000+,Software,workday,,Canada; Waterloo; Richmond Hill; Ottawa,90,true
+CGI,cgi.com,1000+,Technology Consulting,workday,,Canada; Montreal; Toronto; Ottawa,90,true
+TELUS,telus.com,1000+,Telecom,workday,,Canada; Vancouver; Toronto; Calgary,95,true
+Rogers Communications,rogers.com,1000+,Telecom,workday,,Canada; Toronto; Vancouver; Montreal,95,true
+Bell Canada,bell.ca,1000+,Telecom,workday,,Canada; Montreal; Toronto; Ottawa,95,true
+Loblaw Companies,loblaw.ca,1000+,Retail,workday,,Canada; Toronto; Brampton,90,true
+Canadian Tire,canadiantire.ca,1000+,Retail,workday,,Canada; Toronto; Calgary,90,true
+Lululemon,lululemon.com,1000+,Retail,workday,,Canada; Vancouver; Toronto,90,true
+Magna International,magna.com,1000+,Manufacturing,workday,,Canada; Aurora; Toronto,85,true
+Thomson Reuters,thomsonreuters.com,1000+,Technology/Information Services,workday,,Canada; Toronto,90,true
+Government of Canada,canada.ca,1000+,Government,gcjobs,https://www.canada.ca/en/services/jobs/opportunities/government.html,Canada; Ottawa; Remote,100,true
+Bank of Canada,bankofcanada.ca,1000+,Crown corporation/Banking,workday,,Canada; Ottawa,100,true
+Canada Post,canadapost-postescanada.ca,1000+,Crown corporation/Logistics,workday,,Canada; Ottawa; Toronto; Vancouver,90,true
+University of Toronto,utoronto.ca,1000+,University,custom,,Canada; Toronto,95,true
+University of British Columbia,ubc.ca,1000+,University,custom,,Canada; Vancouver,95,true
+University of Waterloo,uwaterloo.ca,1000+,University,custom,,Canada; Waterloo,95,true
+McGill University,mcgill.ca,1000+,University,workday,,Canada; Montreal,90,true
+SickKids,sickkids.ca,1000+,Hospital/Healthcare,workday,,Canada; Toronto,90,true
+Unity Health Toronto,unityhealth.to,1000+,Hospital/Healthcare,workday,,Canada; Toronto,85,true
+Wealthsimple,wealthsimple.com,501-1000,Fintech,greenhouse,https://boards.greenhouse.io/wealthsimple,Canada; Toronto; Remote,90,true
+League,league.com,501-1000,Healthcare SaaS,greenhouse,https://boards.greenhouse.io/league,Canada; Toronto; Remote,80,true
+Clio,clio.com,501-1000,SaaS,greenhouse,https://boards.greenhouse.io/clio,Canada; Vancouver; Calgary; Toronto; Remote,85,true
+Ada,ada.cx,201-500,AI SaaS,lever,https://jobs.lever.co/ada,Canada; Toronto; Remote,80,true
+Cohere,cohere.com,201-500,AI,greenhouse,https://boards.greenhouse.io/cohere,Canada; Toronto; Remote,90,true
+BenchSci,benchsci.com,201-500,AI Healthcare,greenhouse,https://boards.greenhouse.io/benchsci,Canada; Toronto; Remote,80,true
+StackAdapt,stackadapt.com,501-1000,AdTech SaaS,greenhouse,https://boards.greenhouse.io/stackadapt,Canada; Toronto; Remote,85,true
+Faire,faire.com,1000+,Marketplace SaaS,greenhouse,https://boards.greenhouse.io/faire,Canada; Kitchener; Toronto; Remote,85,true

@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "daily-job-scanner"
+version = "0.1.0"
+description = "Scan recent jobs from JobSpy, ATS sources, and freehire, then export scored CSV results."
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{ name = "Meixin Liu" }]
+dependencies = [
+    "python-jobspy",
+    "pandas",
+    "certifi",
+]
+
+[project.scripts]
+daily-job-scanner = "daily_job_scanner.cli:main"
+
+[tool.setuptools]
+py-modules = [
+    "ats_scanner",
+    "company_directory",
+    "company_verifier",
+    "config",
+    "evaluator",
+    "filters",
+    "job_scanner",
+]
+packages = ["daily_job_scanner"]
+
+[tool.setuptools.package-data]
+daily_job_scanner = ["defaults/*.csv"]
