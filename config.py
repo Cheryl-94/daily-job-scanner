@@ -42,7 +42,8 @@ JOBSPY_SITES = [
 ]
 
 ENABLE_JOBSPY_SEARCH = True
-ENABLE_FREEHIRE_SEARCH = True
+# freehire is off by default: many of its links point to postings that no longer open.
+ENABLE_FREEHIRE_SEARCH = False
 ENABLE_DIRECT_ATS_SEARCH = True
 FREEHIRE_RESULTS_PER_SEARCH = _env_int("FREEHIRE_RESULTS_PER_SEARCH", 50)
 FREEHIRE_POSTED_WITHIN_DAYS = 3

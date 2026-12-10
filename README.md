@@ -23,6 +23,35 @@ See [`data/sample_output.csv`](data/sample_output.csv) for a few scored rows (jo
 | Consultant, Automation & Analytics | CIBC | 100 | excellent | A |
 | Quality & Risk Analyst | Deloitte | 94 | excellent | A |
 
+## Remote data jobs pipeline (newsletter sources)
+
+`remote_scan.py` is a separate pipeline for remote data, analytics and statistics roles. It uses only public sources whose terms allow showing their jobs in a newsletter, so it never scrapes LinkedIn or other boards through JobSpy.
+
+| Source | Default | Terms to follow (checked Dec 2026) |
+| --- | --- | --- |
+| [Himalayas API](https://himalayas.app/docs/remote-jobs-api) | on | Show a visible credit with a link to himalayas.app; every Apply link must be the job's `applicationLink`; don't pass jobs on to other job boards or Google Jobs. |
+| [Remote OK API](https://remoteok.com/legal) | on | Link back to Remote OK wherever its jobs appear (the link used is the Remote OK job page). |
+| Greenhouse / Lever / Ashby public job boards | on | Employers' own postings, no key needed. Links go straight to the company. |
+| [Remotive API](https://github.com/remotive-com/remote-jobs-api) | **off** | The free API forbids using listings to collect signups; a paid API is needed for that. |
+| [We Work Remotely](https://weworkremotely.com/api-terms-and-guidelines) | **off** | Forbids products that compete with WWR and storing its data. Ask before enabling. |
+
+What it does:
+
+1. Fetches each enabled source (one failing source never stops the run).
+2. Keeps remote roles whose title matches data / analytics / statistics patterns, posted in the last 14 days.
+3. Deduplicates across sources, preferring the employer's own link.
+4. Drops postings whose link returns 404/410 or bounces back to the careers index.
+5. Writes `output/jobs.csv`, `jobs.json`, `digest.md` (Markdown with the required source credits), plus `new_jobs.csv` and `new_digest.md` with only jobs not seen in earlier runs.
+
+```bash
+pip install -r requirements.txt
+python remote_scan.py                    # full run
+python remote_scan.py --check-companies  # which company board tokens work
+python -m pytest -q tests                # offline tests
+```
+
+Edit `config/remote_sources.yaml` to change search queries, the company list, title filters and the age limit. The `Remote Data Jobs` workflow runs it every Monday and on demand; the digest appears in the run summary and the files as a run artifact.
+
 ## Tech stack
 
 Python 3.12 · pandas · python-jobspy · urllib (ATS APIs) · GitHub Actions (scheduling, caching)
@@ -93,7 +122,7 @@ The existing GitHub Action still uses `python job_scanner.py`, so the CLI does n
 
 The scanner now combines JobSpy with ATS-first sources:
 
-- `freehire.me` public API for jobs crawled directly from company ATS pages such as Workday, Greenhouse, Lever, Ashby, and iCIMS.
+- `freehire.me` public API (**off by default**, because many of its links no longer open; turn on with `--freehire`).
 - Direct Greenhouse and Lever scans for companies listed in `data/canada_target_companies.csv`.
 - JobSpy searches the configured sites independently. GitHub Actions defaults to `indeed,google` because Glassdoor and ZipRecruiter often block GitHub-hosted runners with 403/WAF; local CLI users can still opt into them with `--jobspy-sites`. The log prints per-site counts so you can see whether a source returned zero jobs or failed.
 
