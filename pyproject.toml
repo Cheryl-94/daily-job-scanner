@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "daily-job-scanner"
 version = "0.1.0"
-description = "Scan recent jobs from JobSpy, ATS sources, and freehire, then export scored CSV results."
+description = "Scan recent jobs from JobSpy and ATS sources, plus a remote-data-jobs pipeline built on public, terms-friendly APIs."
 readme = "README.md"
 requires-python = ">=3.11"
 authors = [{ name = "Meixin Liu" }]
@@ -13,6 +13,8 @@ dependencies = [
     "python-jobspy",
     "pandas",
     "certifi",
+    "requests",
+    "pyyaml",
 ]
 
 [project.scripts]
@@ -27,8 +29,9 @@ py-modules = [
     "evaluator",
     "filters",
     "job_scanner",
+    "remote_scan",
 ]
-packages = ["daily_job_scanner"]
+packages = ["daily_job_scanner", "jobsources", "jobsources.sources"]
 
 [tool.setuptools.package-data]
 daily_job_scanner = ["defaults/*.csv"]

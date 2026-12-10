@@ -72,7 +72,7 @@ def _configure_modules(args: argparse.Namespace) -> tuple[Path, Path]:
     config.FREEHIRE_POSTED_WITHIN_DAYS = max(1, round(args.hours_old / 24))
     config.MIN_COMPANY_CONFIDENCE_SCORE = args.min_company_confidence
     config.ENABLE_JOBSPY_SEARCH = not args.no_jobspy
-    config.ENABLE_FREEHIRE_SEARCH = not args.no_freehire
+    config.ENABLE_FREEHIRE_SEARCH = args.freehire and not args.no_freehire
     config.ENABLE_DIRECT_ATS_SEARCH = not args.no_direct_ats
 
     filters.INCLUDE_KEYWORDS = [title.lower() for title in titles] + [
@@ -165,7 +165,8 @@ def build_parser() -> argparse.ArgumentParser:
         help="Optional target company CSV. Defaults to bundled Canada seed list.",
     )
     parser.add_argument("--no-jobspy", action="store_true", help="Disable JobSpy search.")
-    parser.add_argument("--no-freehire", action="store_true", help="Disable freehire ATS search.")
+    parser.add_argument("--freehire", action="store_true", help="Enable freehire search (off by default: many links don't open).")
+    parser.add_argument("--no-freehire", action="store_true", help="Disable freehire search (the default; kept for compatibility).")
     parser.add_argument("--no-direct-ats", action="store_true", help="Disable direct Greenhouse/Lever scans.")
     return parser
 

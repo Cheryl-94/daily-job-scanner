@@ -1,0 +1,57 @@
+# Remote data jobs scanner — which sources to use and what to keep.
+# Every source here was checked against its terms in Dec 2026; see the
+# docstring at the top of each file in jobsources/sources/ for the details.
+
+sources:
+  himalayas:            # commercial use OK; credit + link to himalayas.app; Apply = applicationLink
+    enabled: true
+    max_pages: 3
+    queries:
+      - data analyst
+      - data scientist
+      - analytics
+      - statistician
+      - biostatistician
+      - data engineer
+      - business intelligence
+      - quantitative analyst
+
+  remoteok:             # must link back to Remote OK (we use its job page as the link)
+    enabled: true
+
+  remotive:             # OFF: free API forbids using listings to collect signups; ask hello@remotive.com
+    enabled: false
+    category: data
+
+  wwr:                  # OFF: WWR forbids products that compete with it and storing its data; ask them first
+    enabled: false
+
+  ats:                  # employers' own public job boards: first-hand links, no key needed
+    enabled: true
+    # ats: greenhouse | lever | lever_eu | ashby
+    # token: the slug in the company's job-board URL, e.g. job-boards.greenhouse.io/<token>,
+    #        jobs.lever.co/<token>, jobs.ashbyhq.com/<token>
+    # all_remote: true for remote-first companies (treat every role as remote)
+    # Run `python remote_scan.py --check-companies` after editing to see which tokens work.
+    companies:
+      - {ats: greenhouse, token: gitlab,      name: GitLab,       all_remote: true}
+      - {ats: greenhouse, token: grafanalabs, name: Grafana Labs, all_remote: true}
+      - {ats: greenhouse, token: elastic,     name: Elastic}
+      - {ats: greenhouse, token: datadog,     name: Datadog}
+      - {ats: greenhouse, token: coinbase,    name: Coinbase}
+      - {ats: ashby,      token: zapier,      name: Zapier,       all_remote: true}
+      - {ats: ashby,      token: posthog,     name: PostHog,      all_remote: true}
+      - {ats: ashby,      token: supabase,    name: Supabase}
+      - {ats: ashby,      token: ramp,        name: Ramp}
+      # - {ats: lever,    token: <company>,   name: <Company>}
+
+filter:
+  remote_only: true
+  max_age_days: 14       # drop postings older than this (when the source gives a date)
+  # include / exclude are regexes matched against the job title.
+  # Leave them out to use the defaults in jobsources/filters.py.
+
+# When the same job appears in several places, keep the first source in this list.
+source_priority: [greenhouse, lever, ashby, himalayas, remoteok, remotive, wwr]
+
+check_links: true        # drop postings whose link is 404/410 or bounces to the careers index

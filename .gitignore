@@ -9,3 +9,6 @@ build/
 data/*
 !data/canada_target_companies.csv
 !data/sample_output.csv
+
+# Remote data jobs scanner output (regenerated each run)
+output/

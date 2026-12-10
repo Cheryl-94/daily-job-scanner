@@ -2,3 +2,5 @@ python-jobspy
 pandas
 certifi
 tabulate
+requests
+pyyaml
